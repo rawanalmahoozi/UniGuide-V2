@@ -1,69 +1,173 @@
+# 🎓 UniGuide – Your Guide to Higher Education in Bahrain
 
-# UniGuide
+UniGuide is a web-based platform designed to help students in Bahrain explore universities, discover academic programs, and find scholarship opportunities. It brings university information and academic guidance together in one place, making it easier for students to explore their options and make informed decisions about their educational future.
 
-## Starting Date: 1/3/2026
-## Completion Date : 11/5/2026
+The platform combines a university and scholarship directory with AI-powered major recommendations, an academic chatbot, and a management system for university representatives and administrators.
 
+---
 
-### By:
+## ✨ Key Features
 
+### 🏛️ University Discovery
+- Browse universities across Bahrain through a centralized directory.
+- Explore university profiles and available colleges.
+- Discover the majors offered by each college.
+- View university information, descriptions, and other academic details.
+
+### 🎓 Scholarship Finder
+- Browse available scholarship opportunities.
+- Filter scholarships based on GPA requirements.
+- View scholarship details and eligibility information.
+- Find opportunities that match academic qualifications.
+
+### 🧠 AI-Powered Major Recommendation
+- Complete the **Find Your Major** questionnaire, consisting of 21 questions.
+- Evaluate personal interests, skills, and preferences across different areas.
+- Receive personalized major recommendations based on answers.
+- View the top three recommended majors.
+- Uses a combination of cosine similarity and a Decision Tree model to generate recommendations.
+- Allows students to provide feedback on their recommendations.
+
+### 💬 AI Academic Chatbot
+- Ask questions about university majors and academic pathways.
+- Discover which universities offer specific majors.
+- Explore available majors at different universities.
+- Compare two academic majors.
+- Get simplified explanations of different fields of study.
+- Provides answers using UniGuide's database and an AI-powered assistant.
+
+### 🌐 Bilingual Interface
+- Supports English and Arabic.
+- Allows users to switch between languages.
+- Provides translated interface content and academic information.
+
+### ⚙️ Management Dashboard
+
+A dedicated management area for administrators and university representatives.
+
+**Administrator features:**
+- Manage university information.
+- Add and manage colleges and majors.
+- Manage scholarship listings.
+- Review and approve university representative registrations.
+- Review and approve or reject submitted content changes.
+- Manage user accounts and access.
+- Monitor platform activity and chatbot interactions.
+- View platform insights and statistics.
+
+**University representative features:**
+- Access their university's management area.
+- Update university information.
+- Add and manage colleges and majors.
+- Submit changes for administrator review.
+- Track submitted content changes.
+
+---
+
+## 🛠️ Technologies Used
+
+| Category | Technologies |
+|---|---|
+| Backend | PHP, Laravel 12 |
+| Frontend | HTML5, CSS3, JavaScript |
+| Templating | Laravel Blade |
+| Styling | Tailwind CSS 4 |
+| Database | SQLite (local development) |
+| AI & Machine Learning | Python, Scikit-learn, Pandas, NumPy |
+| AI API | FastAPI |
+| Machine Learning Models | Cosine Similarity, Decision Tree |
+| AI Chatbot | Ollama, Llama 3.2 |
+| Frontend Build Tool | Vite |
+| Version Control | Git, GitHub |
+
+---
+
+## 🧠 How the Recommendation System Works
+
+UniGuide's major recommendation system evaluates students through a questionnaire containing 21 questions covering different personal interests and abilities.
+
+The answers are converted into numerical values and sent to the Python AI service.
+
+The recommendation process uses two approaches:
+
+1. **Cosine Similarity:** Compares the student's answers with the characteristics associated with different academic majors and identifies the closest matches.
+2. **Decision Tree:** Provides an additional recommendation based on a trained machine learning model.
+
+The system uses the similarity score to determine which recommendation to return, with the Decision Tree providing an alternative when the similarity score is below the defined threshold.
+
+Students receive their top three major recommendations, helping them explore academic fields that align with their interests and preferences.
+
+---
+
+## 📂 Project Structure
+
+```text
+UniGuide/
+│
+├── AI-Services/
+│   ├── AI_model.py
+│   ├── main.py
+│   ├── majors.csv
+│   ├── model.pkl
+│   └── requirements.txt
+│
+├── app/
+│   ├── Http/
+│   │   └── Controllers/
+│   ├── Models/
+│   └── Services/
+│
+├── config/
+│   └── questionnaire.php
+│
+├── database/
+│   ├── migrations/
+│   └── seeders/
+│
+├── public/
+│   ├── images/
+│   └── Videos/
+│
+├── resources/
+│   └── views/
+│
+├── routes/
+│   └── web.php
+│
+├── deploy/
+│   └── oracle/
+│
+├── composer.json
+├── package.json
+└── README.md
+```
+
+---
+
+## 🌍 Deployment
+
+UniGuide includes deployment scripts and configuration files for hosting the Laravel application and Python AI service on Oracle Cloud.
+
+UniGuide Deployed Link: 
+
+---
+
+## 👥 Project Team
+
+Developed as a university senior project by:
+- **Rawan Aqeel** – [GitHub](https://github.com/rawanUOB) | [LinkedIn](https://www.linkedin.com/in/rawan-almahoozi-b0a82a364/)
 * Intisar Hussain - [LinkedIn](https://www.linkedin.com/in/intisar-abdulla67?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BYvGJL%2Bu1RjmH4XayFTfMnw%3D%3D) | [Github](https://github.com/intisarHJM)
-* Sara Bader - [LinkedIn]() | [Github](https://github.com/Sarabader11)
-* Rawan Aqeel - [LinkedIn](https://www.linkedin.com/in/rawan-almahoozi-b0a82a364/) | [Github](https://github.com/rawanUOB)
+- **Sara Bader** – [GitHub](https://github.com/Sarabader11)
 
+---
 
+## 📚 Acknowledgements
 
+- [Laravel Documentation](https://laravel.com/docs)
+- [Scikit-learn Documentation](https://scikit-learn.org/stable/)
+- [FastAPI Documentation](https://fastapi.tiangolo.com/)
+- [Ollama](https://ollama.com/)
 
-### ***Description***
-#### UniGuide is a comprehensive web platform designed to simplify the process of university and scholarship discovery for students in Bahrain. The project features a robust system for filtering scholarships based on GPA requirements, university discovery, and an AI-driven chatbot to assist with site navigation. By integrating a Laravel-based full-stack architecture with Python/FastAPI for machine learning logic, UniGuide provides a seamless and intelligent experience for students aiming to advance their academic careers.
+---
 
-***
-
-
-### ***Technologies Used***
-* Backend: Laravel (PHP 8.4)
-* Frontend: Blade Templating Engine, HTML5, CSS3, JavaScript
-* Database: SQLite (Development) / PostgreSQL (Production)
-* Integration: Python & FastAPI (for ML logic/Chatbot)
-* Deployment: Railway
-* Hardware: Developed on Lenovo ThinkPad E15 i7
-
-***
-### ***Key Features***
-
-- ***Scholarship Filtering:*** A dynamic search tool that allows students to enter their GPA (out of 100) to find eligible scholarship opportunities.
-- ***University Discovery:*** A centralized database for university information and scholarship migrations.
-- ***AI Chatbot Integration:*** A Python-based intelligent assistant to help users navigate the platform and find relevant academic content.
-- ***Senior Project Scale:*** A full-stack immersive project developed over three months to contribute to the Bahraini tech industry.
-
-
-
-***
-
-### ***Getting Started***
-
-1. The homepage displays all universities in Bahrain. You can use the search bar to find a specific university.
-2. Click on any university to view its colleges. From there, you can select a specific college to see the majors it offers.
-3.You can navigate to other pages using the Navbar located in the header.
-4. The Scholarships page lists available opportunities in Bahrain that you can apply for. You can filter these based on your GPA; currently, the system supports GPA scales out of 100 for high school graduates.
-5. The Academic Test page features an evaluation to assess your personality and suggest the best majors for you to pursue.
-6. In the bottom-right corner, you will find a floating chatbot button. Click it to ask the chatbot for help with site navigation or to simplify your experience.
-
-
-
-***
-
-### ***Future Updates***
-- Global Reach: Including universities from abroad.
-- Expanded Filtering: Adding GPA filtering options for Master’s degree scholarships.
-- User Accounts: Adding sign-in and sign-up pages to allow users to save their progress and preferences.
-- Mentorship Directory: Adding a contact directory for university student representatives, enabling graduates to connect with them directly for guidance and support.
-
-
-
-***
-
-### ***Credits***
-- Laravel Official Documentation: Much of the project's logic and structure was developed through self-study of the official Laravel website and documentation.
-
-***
+**UniGuide – Helping students discover their academic future. 🎓**
