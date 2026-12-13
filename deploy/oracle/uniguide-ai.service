@@ -1,0 +1,14 @@
+# UniGuide Python AI service (quiz predictions + chatbot), kept running by systemd.
+[Unit]
+Description=UniGuide AI service (FastAPI on port 8002)
+After=network.target ollama.service
+
+[Service]
+User=__USER__
+WorkingDirectory=/var/www/uniguide/AI-Services
+ExecStart=/var/www/uniguide/AI-Services/.venv/bin/uvicorn main:app --host 127.0.0.1 --port 8002
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
